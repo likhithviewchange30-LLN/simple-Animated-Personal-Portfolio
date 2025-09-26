@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Finance Tracker</div>
+        <button id="theme-toggle">☀️ Light</button>
+    </header>
+
+    <main class="container">
+        <section class="balance-overview">
+            <h2 class="total-balance-label">Your Balance</h2>
+            <div id="total-balance" class="total-balance">$0.00</div>
+            <div class="cards">
+                <div class="card income">
+                    <h3>Income</h3>
+                    <p id="total-income">$0.00</p>
+                </div>
+                <div class="card expense">
+                    <h3>Expenses</h3>
+                    <p id="total-expense">$0.00</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="add-transaction">
+            <h2>Add New Transaction</h2>
+            <form id="transaction-form">
+                <div class="form-control">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" placeholder="Enter description..." required>
+                </div>
+                <div class="form-control">
+                    <label for="amount">Amount</label>
+                    <input type="number" id="amount" placeholder="Enter amount..." required>
+                </div>
+                <div class="form-control">
+                    <label for="type">Type</label>
+                    <select id="type">
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+                <button type="submit">Add Transaction</button>
+            </form>
+        </section>
+
+        <section class="history">
+            <h2>Transaction History</h2>
+            <ul id="transaction-list" class="transaction-list"></ul>
+        </section>
+
+        <section class="charts-section">
+            <h2>Financial Overview</h2>
+            <div class="charts">
+                <div class="chart-card">
+                    <h3>Income vs. Expenses</h3>
+                    <canvas id="pie-chart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Monthly Trend</h3>
+                    <canvas id="bar-chart"></canvas>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Made with ❤️ | Demo Project</p>
+    </footer>
+
+    <div id="initial-balance-modal" class="modal">
+        <div class="modal-content">
+            <h2>Enter Your Income Amount</h2>
+            <form id="initial-balance-form">
+                <div class="form-control">
+                    <label for="initial-balance-input">Starting Balance</label>
+                    <input type="number" id="initial-balance-input" placeholder="e.g., 500.00" required>
+                </div>
+                <button type="submit">Start Tracking</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
